@@ -1,8 +1,6 @@
-
 "use client"
 import React, { FC, useState, useEffect } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { motion, Variants } from "framer-motion"
 
 const Hero: FC = () => {
@@ -83,6 +81,30 @@ const Hero: FC = () => {
 
   // SVG pattern for background
   const svgPattern = `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4919E' fill-opacity='0.03'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+
+  // Placeholder Image Component
+  const PlaceholderImage = () => {
+    return (
+      <div className="absolute inset-0 bg-gradient-to-br from-rose-100 to-pink-200 flex items-center justify-center rounded-2xl">
+        <svg 
+          width="240" 
+          height="240" 
+          viewBox="0 0 24 24" 
+          fill="none" 
+          xmlns="http://www.w3.org/2000/svg"
+          className="opacity-50"
+        >
+          <path 
+            d="M8 14L12 10L16 14M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" 
+            stroke="currentColor" 
+            strokeWidth="2" 
+            strokeLinecap="round" 
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
+    )
+  }
 
   return (
     <div className="relative w-full min-h-screen bg-gradient-to-br from-[#fdf2f8] via-[#fce7f3] to-[#fbcfe8] overflow-hidden flex items-center">
@@ -326,14 +348,9 @@ const Hero: FC = () => {
               boxShadow: "10px 10px 30px #d1d5db, -10px -10px 30px #ffffff"
             }}
           >
-            <Image
-              src="/api/placeholder/600/600"
-              alt="Freshly baked pastries and beautiful bakery display"
-              fill
-              style={{ objectFit: "cover" }}
-              className="rounded-2xl"
-              priority
-            />
+            {/* Use the placeholder component instead of the broken image URL */}
+            <PlaceholderImage />
+            
             {/* Elegant image overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-tr from-rose-500/5 via-transparent to-pink-500/5" />
